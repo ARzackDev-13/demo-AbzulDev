@@ -1,0 +1,130 @@
+@import "tailwindcss";
+
+@theme {
+  --color-cream: #F5F0E6;
+  --color-paper: #FFFDF9;
+  --color-ink: #1E1E1E;
+  --color-charcoal: #222222;
+  --color-lime-neon: #52FF00;
+  --color-coral: #F04438;
+  --color-amber-gold: #FDB022;
+
+  --font-display: "Anton", Impact, "Arial Narrow", sans-serif;
+  --font-slab: "Alfa Slab One", Georgia, serif;
+  --font-sans: "Plus Jakarta Sans", system-ui, -apple-system, sans-serif;
+}
+
+@layer base {
+  html {
+    font-family: var(--font-sans);
+    background-color: #F5F0E6;
+    color: #1E1E1E;
+    scroll-behavior: smooth;
+  }
+
+  body {
+    overflow-x: hidden;
+  }
+
+  :focus-visible {
+    outline: 3px solid #F04438;
+    outline-offset: 2px;
+  }
+}
+
+/* Neo-Brutalist Zine Surfaces & Micro-Interactions */
+.brutal-card {
+  background-color: #FFFDF9;
+  border: 2px solid #222222;
+  box-shadow: 4px 4px 0px #222222;
+  transition: transform 160ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 160ms cubic-bezier(0.16, 1, 0.3, 1);
+}
+
+.brutal-card-interactive:hover {
+  transform: translate(-2px, -2px);
+  box-shadow: 6px 6px 0px #222222;
+}
+
+.brutal-card-interactive:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #222222;
+}
+
+.brutal-btn {
+  border: 2px solid #222222;
+  box-shadow: 4px 4px 0px #222222;
+  transition: transform 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    box-shadow 140ms cubic-bezier(0.16, 1, 0.3, 1),
+    background-color 140ms ease;
+}
+
+.brutal-btn:hover {
+  transform: translate(-1px, -1px);
+  box-shadow: 5px 5px 0px #222222;
+}
+
+.brutal-btn:active {
+  transform: translate(2px, 2px);
+  box-shadow: 2px 2px 0px #222222;
+}
+
+/* Poster Stroked Typography matching Image 1 */
+.poster-word-port {
+  font-family: var(--font-display);
+  color: #2B2B2B;
+  -webkit-text-stroke: 14px #52FF00;
+  paint-order: stroke fill;
+  filter: drop-shadow(8px 10px 0px rgba(30, 30, 30, 0.32));
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+.poster-word-folio {
+  font-family: var(--font-display);
+  color: #2B2B2B;
+  -webkit-text-stroke: 14px #F04438;
+  paint-order: stroke fill;
+  filter: drop-shadow(8px 10px 0px rgba(30, 30, 30, 0.32));
+  line-height: 0.88;
+  letter-spacing: -0.02em;
+}
+
+@media (max-width: 767px) {
+  .poster-word-port {
+    -webkit-text-stroke: 9px #52FF00;
+    filter: drop-shadow(5px 6px 0px rgba(30, 30, 30, 0.28));
+  }
+  .poster-word-folio {
+    -webkit-text-stroke: 9px #F04438;
+    filter: drop-shadow(5px 6px 0px rgba(30, 30, 30, 0.28));
+  }
+}
+
+/* Stacked Notched Ribbon Banners from Image 1 */
+.ribbon-notch-left {
+  clip-path: polygon(0% 0%, 100% 0%, 100% 100%, 0% 100%, 24px 50%);
+}
+
+.ribbon-notch-right {
+  clip-path: polygon(0% 0%, 100% 0%, calc(100% - 24px) 50%, 100% 100%, 0% 100%);
+}
+
+/* Subtle dot halftone editorial paper texture */
+.zine-grid-bg {
+  background-image: radial-gradient(rgba(34, 34, 34, 0.08) 1px, transparent 1px);
+  background-size: 20px 20px;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+  }
+}
